@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getDocs, hrefOf, type Section } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = "2026-11-18";
   const fixed = ["", "/start", "/projects", "/fix", "/words", "/tools", "/brief", "/prompts", "/skills", "/about"].map((p) => ({
