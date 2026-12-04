@@ -1,6 +1,6 @@
 // 客户端也会用：不能引用 fs。站内搜索与报错匹配共用一套打分。
 export interface IndexItem {
-  s: "path" | "recipes" | "fix" | "words" | "page";
+  s: "path" | "recipes" | "fix" | "words" | "jargon" | "page";
   h: string;      // 链接
   t: string;      // 标题
   d: string;      // 一句话
@@ -10,7 +10,7 @@ export interface IndexItem {
 }
 
 export const SECTION_LABEL: Record<IndexItem["s"], string> = {
-  path: "路线", recipes: "项目", fix: "急救", words: "词典", page: "页面",
+  path: "路线", recipes: "项目", fix: "急救", words: "词典", jargon: "图鉴", page: "页面",
 };
 
 const norm = (s: string) => s.toLowerCase().replace(/[“”"'`]/g, "").replace(/\s+/g, " ").trim();

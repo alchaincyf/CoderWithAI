@@ -27,7 +27,7 @@ export default function SiteHeader() {
         <Link className="brand" href="/" aria-label="CoderWithAI 首页"><Brand /></Link>
         <nav className="links" aria-label="主导航">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path?.startsWith(n.href) ? "page" : undefined}>{n.label}</Link>
+            <Link key={n.href} href={n.href} aria-current={path?.startsWith(n.href) || (n.href === "/words" && path?.startsWith("/jargon")) ? "page" : undefined}>{n.label}</Link>
           ))}
         </nav>
         <button className="search" type="button" onClick={() => setOpen(true)} aria-label="搜索或粘贴报错">
@@ -40,7 +40,7 @@ export default function SiteHeader() {
         <button className="menu-btn" type="button" aria-expanded={menu} aria-controls="drawer" onClick={() => setMenu(!menu)}>{menu ? "关闭" : "菜单"}</button>
       </div>
       <div className={`drawer${menu ? " open" : ""}`} id="drawer">
-        {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={path?.startsWith(n.href) ? "page" : undefined}>{n.label}</Link>)}
+        {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={path?.startsWith(n.href) || (n.href === "/words" && path?.startsWith("/jargon")) ? "page" : undefined}>{n.label}</Link>)}
       </div>
       {open && <SearchPanel onClose={() => setOpen(false)} />}
     </header>

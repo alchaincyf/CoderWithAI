@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>行话图鉴场景联系表（开发用）</title>
+<link rel="stylesheet" href="/app/globals.css">
+<style>
+body{padding:20px;background:#f3f3ef}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.c{background:#fff;border:1px solid #ddd;border-radius:10px;padding:6px 8px}
+.c h5{margin:0 0 4px;font:600 12px var(--sans);display:flex;justify-content:space-between}
+.c h5 span{color:#999;font-weight:400}
+.st{background:#faf9f6;border-radius:6px}
+.err{color:#c00;font:12px monospace}
+</style></head><body>
+<div id="g" class="g"></div>
+<script type="module">
+// 用法：/scripts/jargon-sheet.html?layer=1&t=0.5   每个场景画「没有它」「有了它」两格；&only=slug 只看一个；&anim=1 让它动
+const q=new URLSearchParams(location.search), layer=q.get('layer')||'1', t0=parseFloat(q.get('t')||'0.9'), only=q.get('only'), anim=q.has('anim');
+const S=(await import(`/lib/jargon/scenes-${layer}.mjs`)).default;
+const D=(await import(`/lib/jargon/data-${layer}.mjs`)).default;
+const g=document.getElementById('g'); const cells=[];
+for(const d of D){ if(only&&d.slug!==only) continue;
+  const sc=S[d.slug];
+  const modes = !sc ? [null] : sc.ab ? [false,true] : [true];
+  for(const m of modes){
+    const el=document.createElement('div'); el.className='c';
+    el.innerHTML=`<h5>${d.en}<span>${sc?(sc.ab?(m?sc.ab[1]:sc.ab[0]):(sc.still?'静态':'单动画')):'缺场景'}</span></h5><div class="st"><svg class="jsc" viewBox="0 0 320 190"></svg></div>`;
+    g.appendChild(el); cells.push({el,sc,m});
+  }
+}
+function draw(t){ for(const c of cells){ if(!c.sc) continue; try{ c.el.querySelector('svg').innerHTML=c.sc.draw(t,c.m);}catch(e){c.el.insertAdjacentHTML('beforeend',`<div class="err">${e}</div>`);c.sc=null;} } }
+if(anim){const s=performance.now();const f=n=>{draw(((n-s)%3600)/3600);requestAnimationFrame(f)};requestAnimationFrame(f);} else draw(t0);
+document.body.dataset.ready='1';
+</script></body></html>
