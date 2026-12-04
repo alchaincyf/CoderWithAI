@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = getTerm((await params).slug);
   if (!t) return {};
   const title = `${t.en}（${t.zh}）是什么？看图就懂`;
-  const description = `${t.what}什么时候用得上：${t.when}附一句可以直接复制给AI的提示词。`;
+  const description = `${t.zh}（${t.en}）：${t.what}。什么时候用得上：${t.when}。附图解和一句能直接复制给AI的提示词。`;
   return { title, description, alternates: { canonical: jHref(t.slug) }, openGraph: { title, description, url: SITE.url + jHref(t.slug) } };
 }
 
