@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/jargon" },
 };
 
-const FEATURED = ["coyote-time", "debounce", "optimistic-ui", "undo-over-confirm", "layout-shift", "hitstop"];
+const FEATURED = ["coyote-time", "optimistic-ui", "n-plus-1-query", "idempotency", "prompt-injection", "sycophancy"];
 
 export default function Page() {
   const words = getDocs("words").length;
