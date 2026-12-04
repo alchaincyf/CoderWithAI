@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 type Scene = { ab?: [string, string]; still?: boolean; draw: (t: number, on: boolean) => string };
 type Mod = { default: Record<string, Scene> };
 const LOAD: Record<number, () => Promise<Mod>> = {
-  1: () => import("@/lib/jargon/scenes-1.mjs") as Promise<Mod>,
-  2: () => import("@/lib/jargon/scenes-2.mjs") as Promise<Mod>,
-  3: () => import("@/lib/jargon/scenes-3.mjs") as Promise<Mod>,
-  4: () => import("@/lib/jargon/scenes-4.mjs") as Promise<Mod>,
-  5: () => import("@/lib/jargon/scenes-5.mjs") as Promise<Mod>,
+  1: () => import("@/lib/jargon/scenes-1.mjs") as unknown as Promise<Mod>,
+  2: () => import("@/lib/jargon/scenes-2.mjs") as unknown as Promise<Mod>,
+  3: () => import("@/lib/jargon/scenes-3.mjs") as unknown as Promise<Mod>,
+  4: () => import("@/lib/jargon/scenes-4.mjs") as unknown as Promise<Mod>,
+  5: () => import("@/lib/jargon/scenes-5.mjs") as unknown as Promise<Mod>,
 };
 const LOOP = 3800, STILL_T = 0.92;
 

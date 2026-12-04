@@ -29,7 +29,7 @@ export const LAYERS: JLayer[] = [
 type Raw = { slug: string; en: string; zh: string; cat: string; what: string; when: string; star?: boolean };
 type Ask = Record<string, { ask?: string; confuse?: [string, string][] }>;
 const RAW: Raw[][] = [d1, d2, d3, d4, d5] as Raw[][];
-const ASK: Ask[] = [a1, a2, a3, a4, a5] as Ask[];
+const ASK: Ask[] = [a1, a2, a3, a4, a5] as unknown as Ask[];
 
 const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "").replace(/\s+/g, " ").trim();
 const all: JTerm[] = RAW.flatMap((list, i) => list.map((r) => ({ ...r, layer: i + 1, ask: ASK[i][r.slug]?.ask, confuse: [] as JConfuse[] })));

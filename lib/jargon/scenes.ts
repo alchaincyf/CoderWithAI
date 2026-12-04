@@ -6,7 +6,7 @@ import s4 from "./scenes-4.mjs";
 import s5 from "./scenes-5.mjs";
 
 export interface Scene { ab?: [string, string]; still?: boolean; draw: (t: number, on: boolean) => string }
-const ALL: Record<string, Scene> = { ...s1, ...s2, ...s3, ...s4, ...s5 } as Record<string, Scene>;
+const ALL: Record<string, Scene> = { ...s1, ...s2, ...s3, ...s4, ...s5 } as unknown as Record<string, Scene>;
 export const STILL_T = 0.92;
 export const getScene = (slug: string) => ALL[slug];
 export function staticFrame(slug: string) {
