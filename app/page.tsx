@@ -11,6 +11,7 @@ import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 import { AUTHOR, BOOKS } from "@/lib/author";
 import { getStories } from "@/lib/stories";
+import { TERMS } from "@/lib/jargon";
 
 const FACT_LABEL = ["2024年底", "媒体", "著作"];
 const boldQuote = (s: string) => s.split(/(「[^」]+」)/).map((p, i) => (p.startsWith("「") ? <b key={i}>{p}</b> : p));
@@ -115,7 +116,7 @@ export default function Home() {
             </article>
             <article className="card bc s4">
               <h3>人话词典 <span className="n">{words.length}个词</span></h3>
-              <p>AI嘴里的行话，翻成人话。</p>
+              <p>AI嘴里的行话，翻成人话。想要得更准，看<Link className="in-link" href="/jargon">行话图鉴</Link>（{TERMS.length}个进阶词，带图解）。</p>
               <WordPeek words={featuredWords.map((w) => ({ title: w.title, summary: w.summary, href: hrefOf(w) }))} />
               <Link className="go" href="/words">翻整本词典</Link>
             </article>

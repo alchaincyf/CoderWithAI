@@ -484,6 +484,8 @@ button.chip:hover{border-color:var(--blue-line);color:var(--ink)}
 .prose h3 small{font:700 13px/1 var(--sans);color:var(--blue);background:var(--blue-soft);padding:5px 12px;border-radius:var(--pill);letter-spacing:.04em;flex:none;transform:translateY(-2px)}
 .prose a{color:var(--blue);text-decoration:underline;text-decoration-color:var(--blue-line);text-underline-offset:4px;text-decoration-thickness:1.5px}
 .prose a:hover{text-decoration-color:var(--blue)}
+.in-link{color:var(--blue);text-decoration:underline;text-decoration-color:var(--blue-line);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.in-link:hover{text-decoration-color:var(--blue)}
 .prose code{font:.9em var(--mono);background:#efeee8;padding:2px 7px;border-radius:6px}
 .prose mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px}
 .rel{position:relative}
